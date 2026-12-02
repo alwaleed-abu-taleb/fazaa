@@ -28,9 +28,11 @@ export function navItems(role: Role): NavItem[] {
     { href: "/tasks", label: "المهام", icon: ClipboardList },
     // Verification review is gated to organizers/admins by the page itself;
     // hiding the link keeps volunteers out of a dead-end.
-    ...(role === "ORGANIZER" || role === "ADMIN"
-      ? [{ href: "/verify", label: "التحقق", icon: ShieldCheck } satisfies NavItem]
-      : []),
+    ...(role === "ADMIN"
+      ? [{ href: "/dashboard/verification", label: "التحقق", icon: ShieldCheck } satisfies NavItem]
+      : role === "ORGANIZER"
+        ? [{ href: "/verify", label: "التحقق", icon: ShieldCheck } satisfies NavItem]
+        : []),
     { href: "/profile", label: "الملف الشخصي", icon: User },
   ];
 }

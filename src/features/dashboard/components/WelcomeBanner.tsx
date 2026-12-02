@@ -15,6 +15,8 @@ export function WelcomeBanner({
   subtitle: string;
 }) {
   const isOrganizer = role === "ORGANIZER" || role === "ADMIN";
+  const roleLabel =
+    role === "ADMIN" ? "مشرف" : role === "ORGANIZER" ? "منظم" : "متطوع";
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-sand/5 p-lg">
@@ -32,7 +34,7 @@ export function WelcomeBanner({
             : "bg-dead-sea text-dead-sea-foreground",
         )}
       >
-        {isOrganizer ? "منظم" : "متطوع"}
+        {roleLabel}
       </span>
     </div>
   );

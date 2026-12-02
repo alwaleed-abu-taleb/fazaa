@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import masterMark from "../../../public/logo/master-mark.svg";
 
@@ -15,7 +15,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           src={masterMark}
           alt="شعار فزعة"
           height={64}
-          width={115}
+          width={168}
           className="h-14 w-auto md:h-16"
         />
       </Link>

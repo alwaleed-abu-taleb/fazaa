@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarDays, ClipboardList, Plus, Users } from "lucide-react";
-import { AssignmentStatus, EventStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus, TaskStatus } from "@prisma/client";
 import { getCurrentUser } from "@/server/auth";
 import {
   getOrganizerEvents,
   getVolunteerActivities,
 } from "@/features/dashboard/queries";
-import { getUserVerificationStatus } from "@/features/verification/queries";
+import {
+  countPendingDocuments,
+  getUserVerificationStatus,
+} from "@/features/verification/queries";
 import { getPreferredCity } from "@/features/locations/queries";
 import { db } from "@/server/db";
 import { EventCard } from "@/features/events/components/EventCard";
@@ -40,10 +43,74 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
+  if (user.role === "ADMIN") {
+    return <AdminView userId={user.id} name={user.name} />;
+  }
+
   return user.role === "ORGANIZER" ? (
     <OrganizerView userId={user.id} name={user.name} />
   ) : (
     <VolunteerView userId={user.id} name={user.name} />
+  );
+}
+
+async function AdminView({
+  userId,
+  name,
+}: {
+  userId: string;
+  name: string | null | undefined;
+}) {
+  const [eventCount, openTasksCount, pendingDocs, profile] = await Promise.all([
+    db.event.count(),
+    db.task.count({ where: { status: TaskStatus.OPEN } }),
+    countPendingDocuments(),
+    db.user.findUnique({
+      where: { id: userId },
+      select: { email: true },
+    }),
+  ]);
+
+  return (
+    <div className="space-y-8">
+      <WelcomeBanner
+        name={name}
+        role="ADMIN"
+        subtitle="إدارة ومتابعة الأحداث والمهام وطلبات التوثيق على المنصة"
+      />
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <StatCard icon={CalendarDays} label="إجمالي الأحداث" value={String(eventCount)} />
+        <StatCard icon={ClipboardList} label="المهام المفتوحة" value={String(openTasksCount)} />
+        <StatCard
+          icon={ShieldCheck}
+          label="طلبات توثيق معلقة"
+          value={String(pendingDocs)}
+          highlight={pendingDocs > 0}
+        />
+      </div>
+
+      <section className="flex flex-wrap gap-3">
+        <Button asChild>
+          <Link href="/tasks">إدارة جميع المهام</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/dashboard/verification">مراجعة طلبات التوثيق</Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/events">تصفح الأحداث</Link>
+        </Button>
+      </section>
+
+      <section>
+        <h2 className="mb-4 text-h2 font-semibold tracking-tight">بيانات المشرف</h2>
+        <RoleProfile
+          name={name}
+          email={profile?.email ?? null}
+          role="ADMIN"
+        />
+      </section>
+    </div>
   );
 }
 

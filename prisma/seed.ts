@@ -1,6 +1,7 @@
 import { PrismaClient, EventCategory, EventStatus, TaskMode, TaskStatus, AssignmentStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { seedLocations, linkDemoEventsToLocations } from "./seed-locations";
+import { seedAccountsAndGovernorateEvents } from "./seed-demo-data";
 
 const db = new PrismaClient();
 
@@ -71,6 +72,7 @@ async function main() {
   });
 
   await seedLocations(db);
+  await seedAccountsAndGovernorateEvents(db);
 
   // Idempotent: only seed events if the organizer has none.
   const existingEvents = await db.event.count({ where: { organizerId: organizer.id } });

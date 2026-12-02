@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { Role } from "@prisma/client";
@@ -31,6 +31,8 @@ export function RoleProfile({
   editHref?: string;
 }) {
   const isOrganizer = role === "ORGANIZER" || role === "ADMIN";
+  const roleLabel =
+    role === "ADMIN" ? "مشرف" : role === "ORGANIZER" ? "منظم" : "متطوع";
   const initials = (name?.trim()?.[0] ?? "؟").toUpperCase();
 
   return (
@@ -49,7 +51,7 @@ export function RoleProfile({
               src={isOrganizer ? badgeOrganizer : badgeVolunteer}
               alt={isOrganizer ? "شعار المنظم" : "شعار المتطوع"}
               height={48}
-              width={31}
+              width={48}
               className="h-12 w-auto shrink-0"
             />
             <span
@@ -59,7 +61,7 @@ export function RoleProfile({
                   : "rounded-full bg-dead-sea px-2 py-0.5 text-caption font-medium text-dead-sea-foreground"
               }
             >
-              {isOrganizer ? "منظم" : "متطوع"}
+              {roleLabel}
             </span>
           </div>
 
@@ -69,7 +71,7 @@ export function RoleProfile({
             {organization && <p className="font-medium text-foreground">{organization}</p>}
           </div>
 
-          {isOrganizer && (
+          {role === "ORGANIZER" && (
             <div className="mt-3 flex items-center justify-center gap-1.5 sm:justify-start">
               {isVerified ? (
                 <>

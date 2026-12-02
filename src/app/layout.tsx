@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   },
   description:
     "Faz'aa connects volunteers with the people and organizations who need them. Find events near you and say \"I'm ready\".",
+  icons: {
+    icon: "/logo/fazaa-mark.svg",
+  },
 };
 
 // Runs before first paint so the stored/system theme is applied with no flash.

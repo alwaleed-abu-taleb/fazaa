@@ -53,6 +53,7 @@ async function assertCapacity(tx: Tx, taskId: string, requiredVolunteers: number
 function revalidateForEvent(eventId: string) {
   revalidatePath(`/events/${eventId}`);
   revalidatePath("/events");
+  revalidatePath("/tasks");
   revalidatePath("/dashboard");
   revalidatePath(`/dashboard/events/${eventId}`);
 }

@@ -148,9 +148,10 @@ export async function getEventForView(eventId: string, viewer: SessionUser | nul
   if (!event) return null;
 
   const isOwner = viewer?.role === "ORGANIZER" && viewer.id === event.organizerId;
+  const isAdmin = viewer?.role === "ADMIN";
   const isPubliclyVisible =
     event.status === EventStatus.PUBLISHED || event.status === EventStatus.ONGOING;
-  if (!isPubliclyVisible && !isOwner) return null;
+  if (!isPubliclyVisible && !isOwner && !isAdmin) return null;
 
   return { ...event, isOwner };
 }

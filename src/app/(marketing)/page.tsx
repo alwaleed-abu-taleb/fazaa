@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import {
   Globe,
@@ -15,25 +15,29 @@ import { EventCard } from "@/features/events/components/EventCard";
 import { getFeaturedEvents } from "@/features/events/queries";
 import masterMark from "../../../public/logo/master-mark.svg";
 
-// Re-fetch featured events at most once a minute instead of baking them into a
-// static prerender at build time.
-export const revalidate = 60;
+// Render dynamically on request so build never depends on an external DB host.
+export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
   const featured = await getFeaturedEvents();
 
   return (
-    <div dir="rtl" lang="ar" className="flex min-h-svh flex-col" suppressHydrationWarning>
+    <div
+      dir="rtl"
+      lang="ar"
+      className="flex min-h-svh w-full flex-col overflow-x-clip"
+      suppressHydrationWarning
+    >
       {/* ─── Header ──────────────────────────────────────────────────── */}
       <header className="border-b border-border bg-background">
-        <div className="relative mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 md:h-16">
+        <div className="relative mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6 md:h-16">
           <Link href="/" className="flex items-center" aria-label="Faz'aa — الصفحة الرئيسية">
             <Image
               src={masterMark}
               alt="شعار فزعة"
               priority
               height={44}
-              width={80}
+              width={115}
               className="h-10 w-auto md:h-11"
             />
           </Link>
@@ -56,7 +60,7 @@ export default async function LandingPage() {
       <main className="flex-1">
         {/* ─── Hero ─────────────────────────────────────────────────── */}
         <section className="border-b border-border bg-sand/5">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-3 py-12 text-center md:px-6">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-6 px-4 py-14 text-center sm:px-6 md:py-20">
             <span className="rounded-full border border-border bg-background px-3 py-1 text-caption text-muted-foreground">
               نحن الأردن نساعد بعضنا
             </span>
@@ -64,7 +68,7 @@ export default async function LandingPage() {
               src={masterMark}
               alt="شعار فزعة — منصة التطوع الأردنية"
               height={64}
-              width={117}
+              width={168}
               priority
               className="h-16 w-auto"
             />
@@ -91,11 +95,11 @@ export default async function LandingPage() {
         </section>
 
         {/* ─── Features ─────────────────────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 md:py-16">
+        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <h2 className="text-center text-h2 font-semibold tracking-tight">
             كيف تعمل فزعة؟
           </h2>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
                 icon: Search,
@@ -118,7 +122,7 @@ export default async function LandingPage() {
             ].map((card) => (
               <div
                 key={card.title}
-                className="rounded-card border border-border bg-card p-lg shadow-subtle transition-colors hover:bg-gray-light"
+                className="flex flex-col items-center rounded-card border border-border bg-card p-lg text-center shadow-subtle transition-colors hover:bg-gray-light"
               >
                 <span
                   className={`flex size-10 items-center justify-center rounded-input ${card.tile}`}
@@ -134,7 +138,7 @@ export default async function LandingPage() {
 
         {/* ─── Stats ─────────────────────────────────────────────────── */}
         <section className="bg-slate-dark">
-          <div className="mx-auto w-full max-w-6xl px-4 py-12 md:py-16">
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
             <h2 className="text-center text-h2 font-semibold tracking-tight text-white">
               فزعة بالأرقام
             </h2>
@@ -155,7 +159,7 @@ export default async function LandingPage() {
         </section>
 
         {/* ─── Upcoming events ───────────────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 md:py-16">
+        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="text-h2 font-semibold tracking-tight">أحداث قادمة</h2>
@@ -169,7 +173,7 @@ export default async function LandingPage() {
           </div>
 
           {featured.length > 0 ? (
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {featured.map((e) => (
                 <EventCard
                   key={e.id}
@@ -200,7 +204,7 @@ export default async function LandingPage() {
 
         {/* ─── CTA ───────────────────────────────────────────────────── */}
         <section className="bg-crimson">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center md:py-16">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-12 text-center sm:px-6 md:py-16">
             <h2 className="text-h2 font-bold text-crimson-foreground md:text-h1">
               جاهز لتبدأ التطوع؟
             </h2>
@@ -216,13 +220,13 @@ export default async function LandingPage() {
 
       {/* ─── Footer ────────────────────────────────────────────────────── */}
       <footer className="border-t border-border bg-gray-light/5">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-6 md:flex-row md:justify-between">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-6 sm:px-6 md:flex-row md:justify-between">
           <div className="flex items-center gap-2">
             <Image
               src={masterMark}
               alt="شعار فزعة"
               height={24}
-              width={44}
+              width={63}
               className="h-6 w-auto"
             />
             <span className="text-caption text-muted-foreground">© 2026 Faz&apos;aa</span>

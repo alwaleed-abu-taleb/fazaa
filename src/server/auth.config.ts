@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
  * Must NOT import anything that pulls in Prisma or bcrypt (no DB on the edge).
  * The Credentials provider is added in src/server/auth.ts.
  */
-const PROTECTED_PREFIXES = ["/dashboard", "/profile"];
+const PROTECTED_PREFIXES = ["/dashboard", "/profile", "/tasks"];
 const PROTECTED_EXACT = ["/events/new", "/verify"];
 const AUTH_PAGES = ["/login", "/register"];
 

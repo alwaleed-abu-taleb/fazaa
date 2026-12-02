@@ -73,7 +73,7 @@ export function AppHeader({
             src={masterMark}
             alt="شعار فزعة"
             height={32}
-            width={58}
+            width={84}
             priority
             className="h-8 w-auto"
           />
