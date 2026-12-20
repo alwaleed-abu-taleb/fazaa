@@ -24,12 +24,12 @@ export const eventFormSchema = z
       .min(20, "Describe the event in at least 20 characters")
       .max(4000),
     category: z.enum(eventCategoryValues),
-    cityId: z.string().uuid("Choose a city"),
-    districtId: z.string().uuid("Choose a valid district").optional(),
+    cityId: z.uuid("Choose a city"),
+    districtId: z.uuid("Choose a valid district").optional(),
     location: z.string().trim().min(2, "Meeting point is required").max(200),
     startsAt: z.coerce.date({ message: "Start date/time is required" }),
     endsAt: z.coerce.date().optional(),
-    coverImageUrl: z.string().trim().url("Cover image must be a valid URL").max(500).optional(),
+    coverImageUrl: z.string().trim().max(500).pipe(z.url("Cover image must be a valid URL")).optional(),
     tasks: z.array(taskFormSchema).min(1, "Add at least one task").max(20, "Max 20 tasks per event"),
   })
   .refine((d) => !d.endsAt || d.endsAt > d.startsAt, {

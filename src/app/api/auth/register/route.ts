@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const registerPayloadSchema = z
   .object({
     name: z.string().trim().min(2, "الاسم يجب أن يحتوي على حرفين على الأقل"),
-    email: z.string().trim().toLowerCase().email("أدخل بريداً إلكترونياً صحيحاً"),
+    email: z.string().trim().toLowerCase().pipe(z.email("أدخل بريداً إلكترونياً صحيحاً")),
     password: z.string().min(8, "كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل"),
     role: z.enum(["VOLUNTEER", "ORGANIZER"]),
     orgName: z.string().trim().min(2, "اسم المنظمة يجب أن يحتوي على حرفين على الأقل").optional(),

@@ -6,7 +6,7 @@ import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
 
 const preferredCitySchema = z.object({
-  cityId: z.string().uuid().nullable(), // null clears the preference
+  cityId: z.uuid().nullable(), // null clears the preference
 });
 
 export type PreferredCityResult =

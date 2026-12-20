@@ -1,6 +1,7 @@
 "use server";
 
 import { AuthError } from "next-auth";
+import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { Prisma } from "@prisma/client";
 import { db } from "@/server/db";
@@ -38,7 +39,7 @@ export async function registerAction(
   });
   if (!parsed.success) {
     return {
-      fieldErrors: parsed.error.flatten().fieldErrors as FieldErrors,
+      fieldErrors: z.flattenError(parsed.error).fieldErrors as FieldErrors,
       error: parsed.error.issues[0]?.message ?? "Please check your details.",
     };
   }
@@ -117,7 +118,7 @@ export async function loginAction(
   });
   if (!parsed.success) {
     return {
-      fieldErrors: parsed.error.flatten().fieldErrors as FieldErrors,
+      fieldErrors: z.flattenError(parsed.error).fieldErrors as FieldErrors,
       error: parsed.error.issues[0]?.message ?? "Enter your email and password.",
     };
   }
@@ -153,7 +154,7 @@ export async function forgotPasswordAction(
   });
   if (!parsed.success) {
     return {
-      fieldErrors: parsed.error.flatten().fieldErrors as FieldErrors,
+      fieldErrors: z.flattenError(parsed.error).fieldErrors as FieldErrors,
       error: parsed.error.issues[0]?.message ?? "Enter a valid email address.",
     };
   }

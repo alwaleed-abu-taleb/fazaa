@@ -22,8 +22,8 @@ export const rosterStatusFilterLabels: Record<RosterStatusFilter, string> = {
 };
 
 export const exportRequestSchema = z.object({
-  eventId: z.string().uuid("Invalid event."),
+  eventId: z.uuid("Invalid event."),
   format: z.enum(exportFormatValues),
-  taskId: z.string().uuid("Invalid task.").optional(), // absent = all tasks
+  taskId: z.uuid("Invalid task.").optional(), // absent = all tasks
   status: z.enum(rosterStatusFilterValues).default("ALL"),
 });

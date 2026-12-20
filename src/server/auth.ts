@@ -18,7 +18,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
       async authorize(raw) {
         const parsed = z
-          .object({ email: z.string().email(), password: z.string().min(1) })
+          .object({ email: z.email(), password: z.string().min(1) })
           .safeParse(raw);
         if (!parsed.success) return null;
 
