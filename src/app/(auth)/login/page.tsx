@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "تسجيل الدخول" };
 
 export default function LoginPage() {
   return (
-    <Card className="max-w-[400px]">
+    <Card className="mx-auto w-full max-w-[400px]">
       <CardHeader>
         <CardTitle className="text-2xl">تسجيل الدخول</CardTitle>
         <CardDescription>أدخل بيانات حسابك</CardDescription>

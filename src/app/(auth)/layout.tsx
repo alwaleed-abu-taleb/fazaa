@@ -19,7 +19,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           className="h-14 w-auto md:h-16"
         />
       </Link>
-      <div className="w-full max-w-[28rem]">{children}</div>
+      <div className="flex w-full justify-center">{children}</div>
     </div>
   );
 }

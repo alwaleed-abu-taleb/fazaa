@@ -13,7 +13,7 @@ export default async function RegisterPage() {
   const cities = await getCitiesWithDistricts();
 
   return (
-    <Card className="max-w-[500px]">
+    <Card className="mx-auto w-full max-w-[500px]">
       <CardHeader>
         <CardTitle className="text-2xl">إنشاء حساب جديد</CardTitle>
         <CardDescription>انضم إلى مجتمع التطوع الأردني</CardDescription>

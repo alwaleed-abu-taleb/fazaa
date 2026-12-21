@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "استعادة كلمة المرور
 
 export default function ForgotPasswordPage() {
   return (
-    <Card className="max-w-[400px]">
+    <Card className="mx-auto w-full max-w-[400px]">
       <CardHeader>
         <CardTitle className="text-2xl">استعادة كلمة المرور</CardTitle>
         <CardDescription>أدخل بريدك الإلكتروني لاستلام رابط الاستعادة</CardDescription>

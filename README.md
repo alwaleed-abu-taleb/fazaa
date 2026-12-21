@@ -1,6 +1,6 @@
 # Fazaa (فزعة)
 
-A full-stack community volunteering platform built with **Next.js 16**, **TypeScript**, **Prisma 7**, and **PostgreSQL (Supabase)**. Volunteers discover local events and claim open slots in one click or submit an application for organizer review; organizers structure events into capacity-limited tasks, track live sign-ups, verify their organization, and export volunteer rosters to CSV or styled Excel.
+A full-stack community volunteering platform built with **Next.js 16**, **TypeScript**, **Prisma 7**, and **PostgreSQL**. Volunteers discover local events and claim open slots in one click or submit an application for organizer review; organizers structure events into capacity-limited tasks, track live sign-ups, verify their organization, and export volunteer rosters to CSV or styled Excel.
 
 ---
 
@@ -11,7 +11,7 @@ flowchart LR
   Browser["Browser (Next.js 16 App Router + React 19)"] --> Proxy["Next.js Proxy (src/proxy.ts — Auth.js v5 JWT Gate)"]
   Proxy --> Actions["Server Actions & REST API (Zod 4 + RBAC)"]
   Actions --> Prisma["Prisma ORM 7 (@prisma/adapter-pg + PgBouncer)"]
-  Prisma --> Postgres["PostgreSQL / Supabase (FOR UPDATE Row Locks)"]
+  Prisma --> Postgres["PostgreSQL (FOR UPDATE Row Locks)"]
   Actions --> Storage["Verification Docs (UploadThing / Auth-Gated Local API)"]
 ```
 
@@ -41,7 +41,7 @@ flowchart LR
 | **Frontend** | Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, shadcn/ui (Radix UI), Lucide, Sonner |
 | **Backend** | Next.js Server Actions, Next.js Route Handlers (`/api/*`), Zod 4 |
 | **Auth & Security** | Auth.js v5 (`next-auth@beta`), `bcryptjs`, Next.js Proxy (`src/proxy.ts`) + Server-Side RBAC |
-| **Database** | PostgreSQL (Supabase), Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg`, `src/generated/prisma`), UUIDv7 PKs |
+| **Database** | PostgreSQL, Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg`, `src/generated/prisma`), UUIDv7 PKs |
 | **Exports & Uploads** | `papaparse`, `write-excel-file`, UploadThing |
 
 ---
