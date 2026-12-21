@@ -1,7 +1,7 @@
 "use server";
 
 import Papa from "papaparse";
-import * as XLSX from "xlsx-js-style";
+import writeXlsxFile, { type Row } from "write-excel-file/node";
 import { AssignmentStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
@@ -117,28 +117,38 @@ export async function exportRosterAction(
     }
 
     // Excel: bold header row + column widths + autofilter (print-friendly)
-    const ws = XLSX.utils.aoa_to_sheet([getCSVHeaders(), ...matrix]);
-    ws["!cols"] = [{ wch: 24 }, { wch: 30 }, { wch: 18 }, { wch: 28 }, { wch: 12 }, { wch: 22 }, { wch: 10 }, { wch: 14 }];
-    ws["!autofilter"] = {
-      ref: XLSX.utils.encode_range({
-        s: { r: 0, c: 0 },
-        e: { r: matrix.length, c: getCSVHeaders().length - 1 },
-      }),
-    };
-    ws["!margins"] = { left: 0.4, right: 0.4, top: 0.6, bottom: 0.6, header: 0.3, footer: 0.3 };
-    for (let c = 0; c < getCSVHeaders().length; c++) {
-      const cell = ws[XLSX.utils.encode_cell({ r: 0, c })];
-      if (cell) {
-        cell.s = {
-          font: { bold: true, sz: 11, color: { rgb: "0F172A" } },
-          fill: { fgColor: { rgb: "D1FAE5" } },
-          alignment: { horizontal: "left", vertical: "center" },
-        };
-      }
-    }
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Volunteer roster");
-    const content = XLSX.write(wb, { bookType: "xlsx", type: "base64" });
+    const headers = getCSVHeaders();
+    const sheetData: Row[] = [
+      headers.map((value) => ({
+        value,
+        type: String,
+        fontWeight: "bold" as const,
+        fontSize: 11,
+        textColor: "#0F172A",
+        backgroundColor: "#D1FAE5",
+        align: "left" as const,
+        alignVertical: "center" as const,
+      })),
+      ...matrix.map((row) => row.map((value) => ({ value, type: String }))),
+    ];
+    const buffer = await writeXlsxFile(sheetData, {
+      sheet: "Volunteer roster",
+      autoFilter: {
+        from: { row: 1, column: 1 },
+        to: { row: matrix.length + 1, column: headers.length },
+      },
+      columns: [
+        { width: 24 },
+        { width: 30 },
+        { width: 18 },
+        { width: 28 },
+        { width: 12 },
+        { width: 22 },
+        { width: 10 },
+        { width: 14 },
+      ],
+    }).toBuffer();
+    const content = buffer.toString("base64");
 
     return {
       ok: true,
