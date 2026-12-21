@@ -21,18 +21,19 @@ async function main() {
   const passwordHash = await bcrypt.hash(PASSWORD, 10);
 
   const organizer = await db.user.upsert({
-    where: { email: "organizer@fazaa.sa" },
+    where: { email: "organizer@fazaa.jo" },
     update: {},
     create: {
-      name: "Faz'aa Initiative",
-      email: "organizer@fazaa.sa",
+      name: "مبادرة فزعة",
+      email: "organizer@fazaa.jo",
       passwordHash,
-      phone: "+966500000001",
+      phone: "+962790000000",
       role: "ORGANIZER",
       organizerProfile: {
         create: {
-          orgName: "Faz'aa Initiative",
-          bio: "Community-led volunteering across the Kingdom.",
+          orgName: "مبادرة فزعة الأردن",
+          bio: "منظمة مجتمعية لتنسيق الفعاليات التطوعية في جميع محافظات المملكة.",
+          isVerified: true,
         },
       },
     },
@@ -242,7 +243,7 @@ async function main() {
 
   console.log("Seeded:");
   console.log(`  admin@fazaa.sa / ${PASSWORD}     (ADMIN)`);
-  console.log(`  organizer@fazaa.sa / ${PASSWORD}  (ORGANIZER)`);
+  console.log(`  organizer@fazaa.jo / Org@1234     (ORGANIZER)`);
   console.log(`  volunteer@fazaa.sa / ${PASSWORD}  (VOLUNTEER)`);
   console.log(`  sara@fazaa.sa / ${PASSWORD}       (VOLUNTEER)`);
   console.log(`  events: ${cleanup.title}, ${marathon.title} + 1 draft`);

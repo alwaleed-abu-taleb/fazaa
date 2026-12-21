@@ -397,14 +397,18 @@ export async function seedAccountsAndGovernorateEvents(db: PrismaClient) {
 
   const amman = cityByName.get("Amman");
 
-  const defaultOrgPasswordHash = await bcrypt.hash("password123", 10);
+  const orgPasswordHash = await bcrypt.hash("Org@1234", 10);
   const organizer = await db.user.upsert({
-    where: { email: "organizer@fazaa.sa" },
-    update: {},
+    where: { email: "organizer@fazaa.jo" },
+    update: {
+      name: "مبادرة فزعة",
+      passwordHash: orgPasswordHash,
+      role: Role.ORGANIZER,
+    },
     create: {
       name: "مبادرة فزعة",
-      email: "organizer@fazaa.sa",
-      passwordHash: defaultOrgPasswordHash,
+      email: "organizer@fazaa.jo",
+      passwordHash: orgPasswordHash,
       phone: "+962790000000",
       role: Role.ORGANIZER,
       organizerProfile: {
@@ -432,6 +436,22 @@ export async function seedAccountsAndGovernorateEvents(db: PrismaClient) {
       where: { id: organizer.organizerProfile.id },
       data: { isVerified: true },
     });
+  }
+
+  const oldOrganizer = await db.user.findUnique({
+    where: { email: "organizer@fazaa.sa" },
+    select: { id: true },
+  });
+  if (oldOrganizer) {
+    await db.event.updateMany({
+      where: { organizerId: oldOrganizer.id },
+      data: { organizerId: organizer.id },
+    });
+    await db.verificationDocument.updateMany({
+      where: { organizerId: oldOrganizer.id },
+      data: { organizerId: organizer.id },
+    });
+    await db.user.delete({ where: { id: oldOrganizer.id } });
   }
 
   const volunteerPasswordHash = await bcrypt.hash("User@1234", 10);
@@ -598,6 +618,7 @@ export async function seedAccountsAndGovernorateEvents(db: PrismaClient) {
 
   console.log("Demo accounts & governorate events ready:");
   console.log(`  Volunteer: ${volunteerUser.email} / User@1234 (${volunteerUser.role})`);
+  console.log(`  Organizer: ${organizer.email} / Org@1234 (${organizer.role})`);
   console.log(`  Admin:     ${adminUser.email} / Admin@1234 (${adminUser.role})`);
   console.log(`  Events seeded/updated: ${DEMO_EVENTS.length} across 12 governorates`);
 }
