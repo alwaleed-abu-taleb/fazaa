@@ -1,7 +1,9 @@
 import NextAuth from "next-auth";
 import { authConfig } from "@/server/auth.config";
 
-export const { auth: middleware } = NextAuth(authConfig);
+const { auth } = NextAuth(authConfig);
+
+export const proxy = auth;
 
 export const config = {
   // Skip the auth API routes themselves, Next internals and static assets.

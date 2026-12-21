@@ -46,9 +46,12 @@ export function AppHeader({
   }, []);
 
   useEffect(() => {
-    fetchCount();
+    const initialId = setTimeout(fetchCount, 0);
     const id = setInterval(fetchCount, 30_000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(initialId);
+      clearInterval(id);
+    };
   }, [fetchCount]);
   const initials = (name?.trim()?.[0] ?? "؟").toUpperCase();
 

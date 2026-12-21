@@ -76,14 +76,15 @@ export function ExportDialog({
   const [status, setStatus] = useState<RosterStatusFilter>("ALL");
   const [preview, setPreview] = useState<Extract<ExportResult, { ok: true }> | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
-  const [previewLoading, setPreviewLoading] = useState(false);
+  const previewKey = `${eventId}:${taskId}:${status}`;
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const previewLoading = open && loadedKey !== previewKey;
   const [downloading, startTransition] = useTransition();
 
   // Live preview of the first rows for the current filters
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    setPreviewLoading(true);
     exportRosterAction(eventId, "csv", {
       taskId: taskId === "ALL" ? undefined : taskId,
       status,
@@ -96,12 +97,12 @@ export function ExportDialog({
         setPreview(null);
         setPreviewError(res.error);
       }
-      setPreviewLoading(false);
+      setLoadedKey(previewKey);
     });
     return () => {
       cancelled = true;
     };
-  }, [open, eventId, taskId, status]);
+  }, [open, eventId, taskId, status, previewKey]);
 
   function download() {
     startTransition(async () => {

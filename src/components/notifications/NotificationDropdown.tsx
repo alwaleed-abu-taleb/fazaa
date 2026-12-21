@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Bell, BellOff, CheckCheck, Loader2 } from "lucide-react";
 import {
   Popover,
@@ -51,9 +51,13 @@ export function NotificationDropdown({
   }, []);
 
   // Refresh the list every time the panel opens; it may be stale vs. the poll.
-  useEffect(() => {
-    if (open) void fetchList();
-  }, [open, fetchList]);
+  const handleOpenChange = useCallback(
+    (nextOpen: boolean) => {
+      setOpen(nextOpen);
+      if (nextOpen) void fetchList();
+    },
+    [fetchList],
+  );
 
   const unreadCount = items.filter((n) => !n.read).length;
 
@@ -76,7 +80,7 @@ export function NotificationDropdown({
   }, [onReadChange]);
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <button
           type="button"

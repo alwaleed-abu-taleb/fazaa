@@ -43,7 +43,9 @@ export function useTaskUpdates(
 
   // Refs keep the interval stable across renders while callbacks stay fresh.
   const onFilledRef = useRef(options?.onFilled);
-  onFilledRef.current = options?.onFilled;
+  useEffect(() => {
+    onFilledRef.current = options?.onFilled;
+  }, [options?.onFilled]);
   const prevRef = useRef<TaskSnapshot | null>(options?.initial ?? null);
 
   const fetchSnapshot = useCallback(

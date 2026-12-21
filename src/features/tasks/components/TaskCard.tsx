@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Loader2, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardContent } from "@/components/ui/card";
@@ -46,7 +46,7 @@ export function TaskCard({
 }) {
   // Optimistic override: bumped the instant the user clicks, cleared as soon
   // as the server's own count moves (poll or refresh) or the action fails.
-  const [optimisticClaimed, setOptimisticClaimed] = useState<number | null>(null);
+  const [optimistic, setOptimistic] = useState<{ serverClaimed: number; value: number } | null>(null);
 
   const { data, loading, error, refresh } = useTaskUpdates(task.id, eventId, {
     initial: toSnapshot(task),
@@ -63,12 +63,11 @@ export function TaskCard({
   const serverClaimed = data?.claimed ?? task.confirmedCount;
   const total = data?.total ?? task.requiredVolunteers;
   const taskStatus = data?.status ?? task.status;
-  const claimed = optimisticClaimed ?? serverClaimed;
-
-  // Any movement in server truth supersedes the optimistic override.
-  useEffect(() => {
-    setOptimisticClaimed(null);
-  }, [serverClaimed]);
+  // Any movement in server truth automatically supersedes the optimistic override.
+  const claimed =
+    optimistic && optimistic.serverClaimed === serverClaimed
+      ? optimistic.value
+      : serverClaimed;
 
   const serverFull = serverClaimed >= total;
   const pct = total > 0 ? Math.min(100, Math.round((claimed / total) * 100)) : 0;
@@ -138,10 +137,10 @@ export function TaskCard({
             mode={task.mode}
             state={state}
             full={serverFull && state === "NONE"}
-            onOptimistic={() => setOptimisticClaimed(serverClaimed + 1)}
-            onOptimisticCancel={() => setOptimisticClaimed(Math.max(0, serverClaimed - 1))}
+            onOptimistic={() => setOptimistic({ serverClaimed, value: serverClaimed + 1 })}
+            onOptimisticCancel={() => setOptimistic({ serverClaimed, value: Math.max(0, serverClaimed - 1) })}
             onSyncFail={() => {
-              setOptimisticClaimed(null);
+              setOptimistic(null);
               void refresh();
             }}
           />

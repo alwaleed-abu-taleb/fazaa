@@ -3,7 +3,7 @@ import type { Role } from "@prisma/client";
 import { NextResponse } from "next/server";
 
 /**
- * Edge-safe Auth.js config — imported by middleware.ts.
+ * Edge-safe Auth.js config — imported by proxy.ts.
  * Must NOT import anything that pulls in Prisma or bcrypt (no DB on the edge).
  * The Credentials provider is added in src/server/auth.ts.
  */
