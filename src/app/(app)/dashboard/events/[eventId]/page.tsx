@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { redirect } from "next/navigation";
 import { Ban, Phone, Send, ShieldAlert, Users } from "lucide-react";
-import { AssignmentStatus, EventStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus } from "@/generated/prisma/client";
 import { getCurrentUser } from "@/server/auth";
 import { getEventTracker } from "@/features/dashboard/queries";
 import {

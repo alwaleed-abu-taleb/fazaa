@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { VerificationStatus } from "@prisma/client";
+import { VerificationStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
 import {

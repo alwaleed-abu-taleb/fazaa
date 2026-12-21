@@ -1,4 +1,4 @@
-import { AssignmentStatus, EventStatus, TaskStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus, TaskStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 
 const confirmedCount = {

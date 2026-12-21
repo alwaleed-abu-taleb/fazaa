@@ -5,13 +5,12 @@
 //   - Capacity is DERIVED from TaskAssignment rows — never denormalize a counter
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL") // runtime — Supabase transaction pooler (pgbouncer=true)
-  directUrl = env("DIRECT_DATABASE_URL") // CLI/migrations — Supabase session pooler
+  provider = "postgresql"
 }
 
 // ─── Enums ────────────────────────────────────────────────────────────────

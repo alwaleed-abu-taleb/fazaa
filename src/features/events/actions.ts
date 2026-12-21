@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { EventStatus, TaskStatus, AssignmentStatus } from "@prisma/client";
+import { EventStatus, TaskStatus, AssignmentStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
 import { eventFormSchema } from "@/features/events/schemas";

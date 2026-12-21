@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@prisma/client";
+import type { PrismaClient } from "../src/generated/prisma/client";
 
 /**
  * Jordan's 12 governorates with the districts volunteers actually use.

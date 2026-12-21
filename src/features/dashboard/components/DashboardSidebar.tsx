@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
-import type { Role } from "@prisma/client";
+import type { Role } from "@/generated/prisma/client";
 import { signOutAction } from "@/features/auth/actions";
 import { cn } from "@/lib/utils";
 

@@ -7,7 +7,7 @@ import {
   TaskMode,
   TaskStatus,
   Prisma,
-} from "@prisma/client";
+} from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
 

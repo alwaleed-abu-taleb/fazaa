@@ -1,4 +1,4 @@
-import { AssignmentStatus, EventStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 
 export async function getOrganizerEvents(organizerId: string) {

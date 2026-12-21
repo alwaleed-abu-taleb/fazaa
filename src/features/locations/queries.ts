@@ -1,5 +1,5 @@
 import { db } from "@/server/db";
-import { EventStatus } from "@prisma/client";
+import { EventStatus } from "@/generated/prisma/client";
 
 export type CityWithDistricts = Awaited<ReturnType<typeof getCitiesWithDistricts>>[number];
 

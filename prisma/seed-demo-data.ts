@@ -1,3 +1,4 @@
+import "dotenv/config";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -8,7 +9,8 @@ import {
   Role,
   TaskMode,
   TaskStatus,
-} from "@prisma/client";
+} from "../src/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 import { seedLocations } from "./seed-locations";
 
@@ -605,7 +607,8 @@ const isDirectRun =
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isDirectRun) {
-  const db = new PrismaClient();
+  const adapter = new PrismaPg({ connectionString: process.env.DIRECT_DATABASE_URL ?? process.env.DATABASE_URL! });
+  const db = new PrismaClient({ adapter });
   seedAccountsAndGovernorateEvents(db)
     .catch((e) => {
       console.error(e);

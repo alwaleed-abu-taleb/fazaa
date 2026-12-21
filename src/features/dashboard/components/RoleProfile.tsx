@@ -1,7 +1,7 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, XCircle } from "lucide-react";
-import type { Role } from "@prisma/client";
+import type { Role } from "@/generated/prisma/client";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

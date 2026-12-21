@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { AssignmentStatus } from "@prisma/client";
+import { AssignmentStatus } from "@/generated/prisma/client";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
 

@@ -2,7 +2,7 @@
 
 import Papa from "papaparse";
 import * as XLSX from "xlsx-js-style";
-import { AssignmentStatus } from "@prisma/client";
+import { AssignmentStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { getCurrentUser } from "@/server/auth";
 import {

@@ -1,4 +1,4 @@
-import { VerificationStatus } from "@prisma/client";
+import { VerificationStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 
 export type VerificationDocumentView = {

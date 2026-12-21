@@ -1,4 +1,4 @@
-import type { EventCategory, EventStatus } from "@prisma/client";
+import type { EventCategory, EventStatus } from "@/generated/prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { categoryLabels } from "@/features/events/schemas";

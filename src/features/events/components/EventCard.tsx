@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, MapPin, Users } from "lucide-react";
-import type { EventCategory } from "@prisma/client";
+import type { EventCategory } from "@/generated/prisma/client";
 import { VerificationBadge } from "@/features/verification/components/VerificationBadge";
 import { formatDate } from "@/lib/format";
 
@@ -16,7 +16,7 @@ type EventCardProps = {
   slotsFilled: number;
   slotsNeeded: number;
   /** Optional status badge + action buttons (dashboard join/edit/delete). */
-  status?: import("@prisma/client").EventStatus;
+  status?: import("@/generated/prisma/client").EventStatus;
   actions?: React.ReactNode;
 };
 

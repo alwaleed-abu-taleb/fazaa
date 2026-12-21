@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { AssignmentStatus, EventStatus, TaskMode, TaskStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus, TaskMode, TaskStatus } from "@/generated/prisma/client";
 import { getCurrentUser } from "@/server/auth";
 import {
   getAdminTasksPageData,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CalendarDays, ClipboardList, Plus, Users } from "lucide-react";
-import { AssignmentStatus, EventStatus, TaskStatus } from "@prisma/client";
+import { AssignmentStatus, EventStatus, TaskStatus } from "@/generated/prisma/client";
 import { getCurrentUser } from "@/server/auth";
 import {
   getOrganizerEvents,

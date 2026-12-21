@@ -1,4 +1,4 @@
-import { AssignmentStatus, EventCategory, EventStatus } from "@prisma/client";
+import { AssignmentStatus, EventCategory, EventStatus } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 import { eventCategoryValues } from "@/features/events/schemas";
 import type { SessionUser } from "@/server/auth";

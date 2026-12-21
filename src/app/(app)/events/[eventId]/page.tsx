@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Building2, CalendarDays, MapPin } from "lucide-react";
-import { EventStatus } from "@prisma/client";
+import { EventStatus } from "@/generated/prisma/client";
 import { getCurrentUser } from "@/server/auth";
 import { getEventForView } from "@/features/events/queries";
 import {
